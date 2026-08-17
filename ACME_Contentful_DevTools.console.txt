@@ -1,0 +1,218 @@
+# =====================================================================
+# ACME — search-contentful (Kibana Dev Tools)
+#
+# Keyword mapping first (App Search parity), then semantic_text (EIS).
+# Or run: python3 scripts/deploy_index.py
+#
+# Index API:     elastic.co/docs/api/doc/elasticsearch/operation/operation-index
+# semantic_text: elastic.co/docs/solutions/search/semantic-search/semantic-search-semantic-text
+# Retrievers:    elastic.co/docs/solutions/search/retrievers-overview
+# API keys:      elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# A1. Index-only API key for the assemble service / workbook PUT/DELETE.
+#     SAVE "encoded" → Authorization: ApiKey <encoded>
+# ---------------------------------------------------------------------
+POST /_security/api_key
+{
+  "name": "acme-contentful-ingest",
+  "role_descriptors": {
+    "acme-contentful-ingest-role": {
+      "cluster": ["monitor"],
+      "indices": [
+        {
+          "names": ["search-contentful"],
+          "privileges": ["create", "index", "delete", "view_index_metadata"],
+          "allow_restricted_indices": false
+        }
+      ]
+    }
+  }
+}
+
+
+# ---------------------------------------------------------------------
+# A2. Index. _id is the Page Shell slug (set on the PUT URL, not mapped).
+#     Keyword fields are enough for App Search parity.
+#     content_semantic is additive — omit it (and the copy_to lines) if
+#     you want keyword-only until EIS is confirmed.
+#
+#     ECH: create an EIS inference endpoint first (A2-eis), then set
+#     inference_id below. Do not use .elser-2-elasticsearch (ML node).
+#     Serverless: semantic_text default inference is fine to omit.
+# ---------------------------------------------------------------------
+
+# A2-eis — ECH sparse embeddings via Elastic Inference Service (optional)
+# PUT _inference/sparse_embedding/acme-elser
+# {
+#   "service": "elastic",
+#   "service_settings": {
+#     "model_id": ".elser-2",
+#     "num_allocations": 1,
+#     "num_threads": 1
+#   }
+# }
+
+PUT search-contentful
+{
+  "mappings": {
+    "dynamic": false,
+    "properties": {
+      "slug":           { "type": "keyword" },
+      "url":            { "type": "keyword" },
+      "navigationName": { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+      "pageType":       { "type": "keyword" },
+      "title":          { "type": "text", "copy_to": "content_semantic" },
+      "summary":        { "type": "text", "copy_to": "content_semantic" },
+      "body":           { "type": "text", "copy_to": "content_semantic" },
+      "productName":    { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+      "headline":       { "type": "text" },
+      "officeName":     { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+      "city":           { "type": "keyword" },
+      "content_semantic": {
+        "type": "semantic_text",
+        "inference_id": ".elser-2-elastic"
+      },
+      "seo": {
+        "properties": {
+          "title":       { "type": "text", "copy_to": "content_semantic" },
+          "description": { "type": "text", "copy_to": "content_semantic" }
+        }
+      },
+      "breadcrumbParent": {
+        "properties": {
+          "slug":           { "type": "keyword" },
+          "navigationName": { "type": "text" }
+        }
+      },
+      "sys": {
+        "properties": {
+          "id":               { "type": "keyword" },
+          "publishedAt":      { "type": "date" },
+          "firstPublishedAt": { "type": "date" }
+        }
+      }
+    }
+  }
+}
+
+# If A2-eis was created, bind it:
+# PUT search-contentful/_mapping
+# {
+#   "properties": {
+#     "content_semantic": {
+#       "type": "semantic_text",
+#       "inference_id": "acme-elser"
+#     }
+#   }
+# }
+
+
+# ---------------------------------------------------------------------
+# A3. Smoke document (replace after real Page Shells exist).
+# ---------------------------------------------------------------------
+PUT search-contentful/_doc/auto-policy-coverage-basics
+{
+  "slug": "auto-policy-coverage-basics",
+  "url": "/auto-policy-coverage-basics",
+  "navigationName": "Auto coverage",
+  "pageType": "ArticlePage",
+  "title": "Auto Policy Coverage Basics",
+  "summary": "Liability, collision, and comprehensive explained for personal auto.",
+  "body": "Policyholders often confuse liability limits with collision deductibles.",
+  "sys": { "publishedAt": "2026-08-17T00:00:00.000Z" }
+}
+
+GET search-contentful/_doc/auto-policy-coverage-basics
+GET search-contentful/_count
+
+
+# ---------------------------------------------------------------------
+# B. Search ladder — App Search parity, then semantic, then hybrid.
+#    Full narrative: docs/search-from-app-search.md
+# ---------------------------------------------------------------------
+
+# B1. Keyword (what they have today)
+GET search-contentful/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "commercial property coverage",
+      "fields": ["title^3", "navigationName^2", "summary^2", "body", "seo.title", "seo.description"]
+    }
+  }
+}
+
+# B2. Keyword + pageType filter (engine facet equivalent)
+GET search-contentful/_search
+{
+  "query": {
+    "bool": {
+      "must": {
+        "multi_match": {
+          "query": "claim",
+          "fields": ["title^3", "summary^2", "body"]
+        }
+      },
+      "filter": [{ "term": { "pageType": "ArticlePage" } }]
+    }
+  }
+}
+
+# B3. Semantic — natural language (needs content_semantic populated)
+GET search-contentful/_search
+{
+  "retriever": {
+    "standard": {
+      "query": {
+        "semantic": {
+          "field": "content_semantic",
+          "query": "what to do after storm water damage in a house"
+        }
+      }
+    }
+  }
+}
+
+# B4. Hybrid RRF — keyword + semantic
+GET search-contentful/_search
+{
+  "retriever": {
+    "rrf": {
+      "retrievers": [
+        {
+          "standard": {
+            "query": {
+              "multi_match": {
+                "query": "auto liability limits",
+                "fields": ["title^3", "summary^2", "body"]
+              }
+            }
+          }
+        },
+        {
+          "standard": {
+            "query": {
+              "semantic": {
+                "field": "content_semantic",
+                "query": "auto liability limits"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+# Unpublish equivalent:
+# DELETE search-contentful/_doc/auto-policy-coverage-basics
+
+
+# =====================================================================
+# CLEANUP
+# =====================================================================
+# DELETE search-contentful
+# DELETE _inference/sparse_embedding/acme-elser
