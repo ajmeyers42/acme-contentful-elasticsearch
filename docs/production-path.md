@@ -10,9 +10,10 @@ Contentful Functions are an **optional host** of that service if you already pay
 
 | Elasticsearch | Source |
 |---|---|
-| `_id` | Page Shell **slug** (this is the public URL) |
-| `pageType` | `pageContent.__typename` |
-| `title`, `summary`, `body` | Concrete page type (Article, Product Details, Landing, …) |
+| `_id` | Page Shell **slug** (public URL). PDFs use `file-{wrapperId}` |
+| `pageType` | `pageContent.__typename`, or `FileWrapper` for extracted PDFs |
+| `title`, `summary`, `body` | Concrete page type, or PDF text for files |
+| `fileUrl`, `parentSlug` | CDN URL and listing page, PDF docs only |
 | `seo.*` | SEO Metadata |
 | `breadcrumbParent` | Parent shell slug + nav name |
 | `sys.id`, `sys.publishedAt` | Page Shell |
@@ -103,7 +104,7 @@ What **not** to run in production:
 
 Keyword-capable fields first so App Search parity works with no ML. Add `semantic_text` with `copy_to` for the hybrid step. Exact console: [ACME_Contentful_DevTools.console.txt](../ACME_Contentful_DevTools.console.txt).
 
-Map concrete `pageContent` field IDs **after** the production content-type export. The sample names (`articlePage`, `productDetailsPage`, …) are stand-ins.
+Page Shell type id is `page`. `pageContent` links `articlePage`, `productDetailPage`, or `genericLandingPage`. See `docs/contentful-exports/live-content-types.json`.
 
 ---
 
