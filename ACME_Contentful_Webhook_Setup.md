@@ -32,7 +32,7 @@ That is `PUT` / `DELETE` on `{ES}/{index}/_doc/{id}`, not `_connector/_sync_job`
 
 1. Index `search-contentful` (Dev Tools **A1 + A2**, or `python3 scripts/deploy_index.py`). Keyword fields first; `semantic_text` is additive.
 2. **Index-only** API key (`create`, `index`, `delete` on `search-contentful`) — Dev Tools A1. Store as a Contentful **secret** header.
-3. If Elastic Cloud uses IP filters, allowlist [Contentful static webhook IPs](https://www.contentful.com/help/faq/webhooks/) (Premium) or send the webhook to an assemble service with known egress.
+3. If the ECH deployment uses traffic filters, allowlist [Contentful static webhook IPs](https://www.contentful.com/help/faq/webhooks/) (Premium) or send the webhook to an assemble service on Kubernetes with known egress.
 
 ---
 

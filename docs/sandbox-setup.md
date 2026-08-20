@@ -6,19 +6,19 @@ Do **not** import a full production content model into a Free Starter space (25 
 
 ## 1. Space + CMA token
 
-1. Create a test space (Community/free is enough for the stand-in types).
+1. Create a test space that already has the live `page` model (or import the CLI subset). Community/free is enough if you stay under the 25-type cap.
 2. Copy **Space ID** from Settings → General settings.
 3. Create a CMA personal access token (User settings → CMA tokens).
 
 Put both in `.env` (see `.env.example`). Do not commit `.env`.
 
-## 2. Seed stand-in Page Shells
+## 2. Seed sample Page Shells
 
 ```bash
 python3 scripts/seed_pages.py
 ```
 
-Creates `pageShell`, `seoMetadata`, and four `pageContent` types, plus four published pages (article, product, landing, office). Idempotent.
+Publishes 16 sample Page Shells (`page`) plus linked SEO, article, product, landing, and policy PDF (`fileWrapper` / `assetList`) entries. Does **not** create or overwrite content types. Idempotent.
 
 ## 3. CDA token (delivery, not CMA)
 
@@ -34,7 +34,7 @@ Or Contentful’s GraphQL explorer:
 
 `https://graphql.contentful.com/content/v1/spaces/<SPACE_ID>/explore?access_token=<CDA_TOKEN>`
 
-Query `pageShellCollection`. Expect unique `slug` values.
+Query `pageCollection`. Expect unique `slug` values.
 
 ## 5. Workbook
 

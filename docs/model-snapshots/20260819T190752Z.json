@@ -1,0 +1,1502 @@
+{
+  "capturedAt": "20260819T190752Z",
+  "spaceId": null,
+  "environment": "master",
+  "contentTypeCount": 22,
+  "contentTypes": [
+    {
+      "id": "accordionItem",
+      "name": "Accordion Item",
+      "displayField": "internalName",
+      "fieldCount": 3,
+      "fieldIds": [
+        "internalName",
+        "closedText",
+        "openedText"
+      ],
+      "fieldFingerprint": "246d0843248d5692",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "closedText",
+          "name": "Closed Accordion Text",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "openedText",
+          "name": "Opened Accordion Text",
+          "type": "RichText",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 4
+    },
+    {
+      "id": "accordionSet",
+      "name": "Accordion Set",
+      "displayField": "internalName",
+      "fieldCount": 3,
+      "fieldIds": [
+        "internalName",
+        "header",
+        "items"
+      ],
+      "fieldFingerprint": "7f2a310c28de66d3",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "header",
+          "name": "Accordion Header",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "items",
+          "name": "Accordion Items",
+          "type": "Array",
+          "required": true,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        }
+      ],
+      "publishedEntryCount": 2
+    },
+    {
+      "id": "articlePage",
+      "name": "Article Page",
+      "displayField": "internalName",
+      "fieldCount": 11,
+      "fieldIds": [
+        "internalName",
+        "bannerImage",
+        "title",
+        "summary",
+        "publishDate",
+        "author",
+        "tags",
+        "type",
+        "body",
+        "disclaimer",
+        "relatedArticles"
+      ],
+      "fieldFingerprint": "616f0cceffe4e84e",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "bannerImage",
+          "name": "Banner Image",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "summary",
+          "name": "Summary",
+          "type": "RichText",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "publishDate",
+          "name": "Publish Date",
+          "type": "Date",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "author",
+          "name": "Author",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "tags",
+          "name": "Tags",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Symbol",
+          "itemsLinkType": null
+        },
+        {
+          "id": "type",
+          "name": "Type",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "RichText",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "disclaimer",
+          "name": "Disclaimer",
+          "type": "RichText",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "relatedArticles",
+          "name": "Related Articles",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 6
+    },
+    {
+      "id": "assetList",
+      "name": "File List",
+      "displayField": "internalName",
+      "fieldCount": 4,
+      "fieldIds": [
+        "internalName",
+        "title",
+        "description",
+        "files"
+      ],
+      "fieldFingerprint": "2cc615832536d916",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "title",
+          "name": "List Title",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "description",
+          "name": "List Description",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "files",
+          "name": "Files",
+          "type": "Array",
+          "required": true,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        }
+      ],
+      "publishedEntryCount": 1
+    },
+    {
+      "id": "blogNewsPanel",
+      "name": "Blog & News Slider",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "headline",
+        "blogs",
+        "callToActionButton",
+        "cardsInView",
+        "theme"
+      ],
+      "fieldFingerprint": "11f92942258bd019",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "blogs",
+          "name": "Blogs",
+          "type": "Array",
+          "required": true,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "callToActionButton",
+          "name": "Call to Action Button",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "cardsInView",
+          "name": "Cards in View",
+          "type": "Integer",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "buttonLink",
+      "name": "Button Link",
+      "displayField": "internalName",
+      "fieldCount": 5,
+      "fieldIds": [
+        "internalName",
+        "title",
+        "target",
+        "hiddenDescription",
+        "type"
+      ],
+      "fieldFingerprint": "3f659a71dd7e18a1",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "target",
+          "name": "Target",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "hiddenDescription",
+          "name": "Hidden Description",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "type",
+          "name": "Type",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "cardPanel",
+      "name": "Card Panel",
+      "displayField": "internalName",
+      "fieldCount": 12,
+      "fieldIds": [
+        "internalName",
+        "headline",
+        "description",
+        "cardsType",
+        "mixedCards",
+        "infoCards",
+        "imageCards",
+        "cardsInRow",
+        "button",
+        "alignment",
+        "theme",
+        "hasCards"
+      ],
+      "fieldFingerprint": "a61d685c6b8a9d47",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "cardsType",
+          "name": "Cards Type",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "mixedCards",
+          "name": "Mixed Cards",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "infoCards",
+          "name": "Info Cards",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "imageCards",
+          "name": "Image Cards",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "cardsInRow",
+          "name": "Cards in a row",
+          "type": "Integer",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "button",
+          "name": "Call to Action Button",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "alignment",
+          "name": "Text & Cards Alignment",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "hasCards",
+          "name": "Do the cards match the selected type?",
+          "type": "Boolean",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "featureBlock",
+      "name": "Feature Block",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "textBlock",
+        "media",
+        "mediaAlignment",
+        "mediaRatio",
+        "theme"
+      ],
+      "fieldFingerprint": "77664379131c18d9",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "textBlock",
+          "name": "Text Block",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "mediaAlignment",
+          "name": "Media Alignment",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "mediaRatio",
+          "name": "Media to Block Ratio",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 6
+    },
+    {
+      "id": "fileWrapper",
+      "name": "File Wrapper",
+      "displayField": "internalName",
+      "fieldCount": 3,
+      "fieldIds": [
+        "internalName",
+        "file",
+        "title"
+      ],
+      "fieldFingerprint": "e2b13dc01606c18c",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "file",
+          "name": "File",
+          "type": "Link",
+          "required": true,
+          "linkType": "Asset",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "title",
+          "name": "Display Title",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 3
+    },
+    {
+      "id": "genericLandingPage",
+      "name": "Generic Landing Page",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "heroBanner",
+        "pageIntro",
+        "pageComponents",
+        "scrollToComponentIndex",
+        "disclaimer"
+      ],
+      "fieldFingerprint": "111a8d7f35e53f4c",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "heroBanner",
+          "name": "Hero Banner",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageComponents",
+          "name": "Page Components",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "scrollToComponentIndex",
+          "name": "Scroll To Component Index",
+          "type": "Integer",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "disclaimer",
+          "name": "Disclaimer",
+          "type": "RichText",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 4
+    },
+    {
+      "id": "heroBanner",
+      "name": "Banner",
+      "displayField": "internalName",
+      "fieldCount": 8,
+      "fieldIds": [
+        "internalName",
+        "headline",
+        "subHeadline",
+        "media",
+        "mediaPosition",
+        "buttons",
+        "theme",
+        "height"
+      ],
+      "fieldFingerprint": "6e9b982c86353f7e",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "subHeadline",
+          "name": "Subheadline",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "mediaPosition",
+          "name": "Media Position",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "buttons",
+          "name": "Call to Action Buttons",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "height",
+          "name": "Height",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 10
+    },
+    {
+      "id": "imageCard",
+      "name": "Image Card",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "image",
+        "headline",
+        "description",
+        "target",
+        "theme"
+      ],
+      "fieldFingerprint": "a00bc840df3ebdf0",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "description",
+          "name": "Brief Description",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "target",
+          "name": "Target",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "imageWrapper",
+      "name": "Image Wrapper",
+      "displayField": "internalName",
+      "fieldCount": 4,
+      "fieldIds": [
+        "internalName",
+        "image",
+        "altText",
+        "caption"
+      ],
+      "fieldFingerprint": "d9abab9a89516d3e",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "Link",
+          "required": true,
+          "linkType": "Asset",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "altText",
+          "name": "Alt Text",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "caption",
+          "name": "Caption",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 1
+    },
+    {
+      "id": "infoCard",
+      "name": "Info Card",
+      "displayField": "InternalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "InternalName",
+        "icon",
+        "header",
+        "text",
+        "action",
+        "theme"
+      ],
+      "fieldFingerprint": "cc146c4a90d56f6e",
+      "fields": [
+        {
+          "id": "InternalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "icon",
+          "name": "Icon",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "header",
+          "name": "Card Header",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "text",
+          "name": "Card text",
+          "type": "RichText",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "action",
+          "name": "Action",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "migration",
+      "name": "Migration",
+      "displayField": "contentTypeId",
+      "fieldCount": 2,
+      "fieldIds": [
+        "state",
+        "contentTypeId"
+      ],
+      "fieldFingerprint": "9753a3751e3d297b",
+      "fields": [
+        {
+          "id": "state",
+          "name": "Migration State",
+          "type": "Object",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "contentTypeId",
+          "name": "Content Type ID",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 21
+    },
+    {
+      "id": "page",
+      "name": "Page Shell",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "slug",
+        "navigationName",
+        "seo",
+        "breadcrumbParent",
+        "pageContent"
+      ],
+      "fieldFingerprint": "df65b62b199b848f",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "slug",
+          "name": "Slug",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "navigationName",
+          "name": "Navigation Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "seo",
+          "name": "SEO",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "breadcrumbParent",
+          "name": "Breadcrumb Parent",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageContent",
+          "name": "Page Content",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 16
+    },
+    {
+      "id": "productDetailPage",
+      "name": "Product Details Page",
+      "displayField": "internalName",
+      "fieldCount": 6,
+      "fieldIds": [
+        "internalName",
+        "heroBanner",
+        "pageIntro",
+        "onlineQuoteAvailable",
+        "bestSellingProduct",
+        "pageComponents"
+      ],
+      "fieldFingerprint": "a89ea0831c6ed252",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "heroBanner",
+          "name": "Hero Banner",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "onlineQuoteAvailable",
+          "name": "Online Quote Available",
+          "type": "Boolean",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "bestSellingProduct",
+          "name": "Best Selling Product",
+          "type": "Boolean",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageComponents",
+          "name": "Page Components",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        }
+      ],
+      "publishedEntryCount": 6
+    },
+    {
+      "id": "productDetailsIntroAndContact",
+      "name": "Page Intro",
+      "displayField": "internalName",
+      "fieldCount": 4,
+      "fieldIds": [
+        "internalName",
+        "pageTitle",
+        "pageIntro",
+        "theme"
+      ],
+      "fieldFingerprint": "861a7d14b3ea899a",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageTitle",
+          "name": "Page Title",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "RichText",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 10
+    },
+    {
+      "id": "seoMetadata",
+      "name": "SEO Metadata",
+      "displayField": "internalName",
+      "fieldCount": 8,
+      "fieldIds": [
+        "internalName",
+        "title",
+        "description",
+        "keywords",
+        "canonicalUrl",
+        "featuredImage",
+        "noindex",
+        "nofollow"
+      ],
+      "fieldFingerprint": "d427c1fbaaa211d0",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "title",
+          "name": "SEO Title",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "description",
+          "name": "SEO Description",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "keywords",
+          "name": "Keywords",
+          "type": "Text",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "canonicalUrl",
+          "name": "Canonical URL",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "featuredImage",
+          "name": "Featured Image",
+          "type": "Link",
+          "required": true,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "noindex",
+          "name": "Hide page from search engines (noindex)?",
+          "type": "Boolean",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "nofollow",
+          "name": "Exclude links from search rankings (nofollow)?",
+          "type": "Boolean",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 16
+    },
+    {
+      "id": "textBlock",
+      "name": "Text Block",
+      "displayField": "internalName",
+      "fieldCount": 4,
+      "fieldIds": [
+        "internalName",
+        "headline",
+        "bodyText",
+        "buttons"
+      ],
+      "fieldFingerprint": "3926b00b1169e283",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "bodyText",
+          "name": "Body Text",
+          "type": "RichText",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "buttons",
+          "name": "Buttons",
+          "type": "Array",
+          "required": false,
+          "linkType": null,
+          "itemsType": "Link",
+          "itemsLinkType": "Entry"
+        }
+      ],
+      "publishedEntryCount": 8
+    },
+    {
+      "id": "url",
+      "name": "URL",
+      "displayField": "internalName",
+      "fieldCount": 3,
+      "fieldIds": [
+        "internalName",
+        "displayText",
+        "link"
+      ],
+      "fieldFingerprint": "940fa577f548b6bd",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "displayText",
+          "name": "Display Text",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    },
+    {
+      "id": "videoWrapper",
+      "name": "Video Wrapper",
+      "displayField": "internalName",
+      "fieldCount": 7,
+      "fieldIds": [
+        "internalName",
+        "headline",
+        "description",
+        "poster",
+        "source",
+        "externalVideoUrl",
+        "contentfulVideoReference"
+      ],
+      "fieldFingerprint": "a1de07b942c77739",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "headline",
+          "name": "Video Headline",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "description",
+          "name": "Video Description",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "poster",
+          "name": "Poster",
+          "type": "Link",
+          "required": false,
+          "linkType": "Entry",
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "source",
+          "name": "Source",
+          "type": "Symbol",
+          "required": true,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "externalVideoUrl",
+          "name": "External Video URL",
+          "type": "Symbol",
+          "required": false,
+          "linkType": null,
+          "itemsType": null,
+          "itemsLinkType": null
+        },
+        {
+          "id": "contentfulVideoReference",
+          "name": "Contentful Video Reference",
+          "type": "Link",
+          "required": false,
+          "linkType": "Asset",
+          "itemsType": null,
+          "itemsLinkType": null
+        }
+      ],
+      "publishedEntryCount": 0
+    }
+  ]
+}

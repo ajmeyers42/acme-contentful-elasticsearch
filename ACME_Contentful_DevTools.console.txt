@@ -69,8 +69,20 @@ PUT search-contentful
       "body":           { "type": "text", "copy_to": "content_semantic" },
       "productName":    { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
       "headline":       { "type": "text" },
-      "officeName":     { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
-      "city":           { "type": "keyword" },
+      "author":         { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+      "articleType":    { "type": "keyword" },
+      "source":         { "type": "keyword" },
+      "parentSlug":     { "type": "keyword" },
+      "mimeType":       { "type": "keyword" },
+      "fileName":       { "type": "keyword" },
+      "assetUrl":       { "type": "keyword" },
+      "linkedFiles": {
+        "properties": {
+          "slug":     { "type": "keyword" },
+          "title":    { "type": "text" },
+          "fileName": { "type": "keyword" }
+        }
+      },
       "content_semantic": {
         "type": "semantic_text",
         "inference_id": ".elser-2-elastic"
@@ -203,6 +215,22 @@ GET search-contentful/_search
           }
         }
       ]
+    }
+  }
+}
+
+# B5. Policy PDFs extracted from Contentful fileWrapper (not crawled HTML)
+GET search-contentful/_search
+{
+  "query": {
+    "bool": {
+      "must": {
+        "multi_match": {
+          "query": "water backup endorsement",
+          "fields": ["title^3", "body"]
+        }
+      },
+      "filter": [{ "term": { "pageType": "PdfDocument" } }]
     }
   }
 }

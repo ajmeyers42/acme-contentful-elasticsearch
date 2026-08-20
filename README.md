@@ -12,7 +12,7 @@ Start here, in order:
 
 | Read / run | Why |
 |---|---|
-| [docs/ACME_Ingest_Architecture.md](docs/ACME_Ingest_Architecture.md) | Why CMS ingest beats Open Crawler for this site |
+| [docs/ACME_Ingest_Architecture.md](docs/ACME_Ingest_Architecture.md) | ARB options analysis: CMS ingest vs Open Crawler (support, k8s, 1× daily) |
 | [docs/search-from-app-search.md](docs/search-from-app-search.md) | Keyword parity, then semantic and hybrid |
 | [docs/production-path.md](docs/production-path.md) | Webhook events + assemble service, backfill, scaling |
 | [ACME_Search_Workbook.ipynb](ACME_Search_Workbook.ipynb) | Run pull → assemble → keyword / semantic / hybrid |
@@ -38,7 +38,7 @@ Pull from Contentful, assemble the page graph, write Elasticsearch. Diagrams: [d
 
 | | Sample Contentful space | Your Contentful + Elasticsearch 9.x |
 |---|---|---|
-| Model | Stand-in Page Shell + 4 page types ([scripts/seed_pages.py](scripts/seed_pages.py)) | Your types; map field IDs in `src/contentful_es.py` |
+| Model | Live `page` shell + article / product / landing ([scripts/seed_pages.py](scripts/seed_pages.py)) | Same types; GraphQL names in `src/contentful_es.py` |
 | Assemble | GraphQL in [src/contentful_es.py](src/contentful_es.py) | Same module |
 | Write | Optional `WRITE_TO_ES` in the workbook | Webhook → service `PUT`/`DELETE` `_doc/{slug}` + [scripts/backfill.py](scripts/backfill.py) |
 | Search | Workbook search ladder | Same queries, then Search Application + query rules |
@@ -58,7 +58,7 @@ cp .env.example .env   # your Space ID, CDA token, ES URL, ES API key
 
 Never commit or share `.env`.
 
-Optional — seed stand-in pages in an empty test space:
+Optional — seed 16 sample Page Shells plus 2 policy PDFs (does not create types):
 
 ```bash
 python3 scripts/seed_pages.py
@@ -84,5 +84,5 @@ python3 scripts/backfill.py             # skip/limit + _bulk
 ## What this pack is not
 
 - Not the Elastic GraphQL connector (Technical Preview, cannot page Contentful catalogs).
-- Not Open Crawler for the Next.js site. Crawler/file ingest remains relevant only if **policy PDFs** live outside Contentful.
+- Not Open Crawler for the Next.js site. Policy PDFs **in Contentful** (`fileWrapper` / `assetList`) are extracted at assemble time. Crawler/file ingest remains relevant only if those files live **outside** Contentful.
 - Not a requirement to run Contentful Functions. Functions can host the same assemble code later; they are not the architecture.

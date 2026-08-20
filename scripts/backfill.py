@@ -36,12 +36,24 @@ def main() -> None:
         sys.exit(0)
 
     if args.dry_run:
-        for slug in slugs[:5]:
-            doc = client.assemble_page(slug)
-            print(f"  {slug:40} pageType={doc.get('pageType')} title={doc.get('title')!r}")
-        if len(slugs) > 5:
-            print(f"  … {len(slugs) - 5} more")
-        print("Dry run — no Elasticsearch writes.")
+        shown = 0
+        total_docs = 0
+        for slug in slugs:
+            docs = client.assemble_search_docs(slug)
+            total_docs += len(docs)
+            for doc in docs:
+                if shown < 8:
+                    print(
+                        f"  {doc.get('slug'):40} source={doc.get('source')} "
+                        f"pageType={doc.get('pageType')} title={doc.get('title')!r}"
+                    )
+                    shown += 1
+        if total_docs > shown:
+            print(f"  … {total_docs - shown} more search documents")
+        print(
+            f"Dry run — {len(slugs)} Page Shells → {total_docs} search documents, "
+            "no Elasticsearch writes."
+        )
         return
 
     n = client.bulk_index(slugs)

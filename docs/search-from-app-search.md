@@ -145,4 +145,20 @@ Conversational RAG is a later conversation. Parity is keyword. The step to feel 
 
 ## Policy PDFs
 
-If policy *documentation* is not Page Shell content (forms library, DAM, static PDFs), that corpus is a second ingest path: file ingest or a limited crawler on that host only. Do not crawl ACME.com to get those files mixed into page HTML.
+Contentful already has the types Open Crawler would have to discover as binary URLs:
+
+- `fileWrapper` — one Asset (PDF / Word / Excel) plus a display title
+- `assetList` — a list of file wrappers on product or landing `pageComponents`
+
+Assemble downloads the asset, extracts text (`pypdf`, same idea as crawler Tika), and writes:
+
+| Elasticsearch | Source |
+|---|---|
+| `_id` / `slug` | `fileWrapper` entry id |
+| `pageType` | `PdfDocument` |
+| `source` | `pdf` |
+| `parentSlug` | Page Shell the list hangs off |
+| `body` | Extracted PDF text |
+| `url` / `assetUrl` | Contentful CDN URL for the file |
+
+The parent Page Shell `body` also includes that text so a product/forms page search still hits. PDFs that are **not** in Contentful stay a second path (file ingest or a crawler on that host only). Do not crawl ACME.com to mix forms into page HTML.

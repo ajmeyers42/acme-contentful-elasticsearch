@@ -45,11 +45,23 @@ INDEX_BODY = {
                 "fields": {"keyword": {"type": "keyword"}},
             },
             "headline": {"type": "text"},
-            "officeName": {
+            "author": {
                 "type": "text",
                 "fields": {"keyword": {"type": "keyword"}},
             },
-            "city": {"type": "keyword"},
+            "articleType": {"type": "keyword"},
+            "source": {"type": "keyword"},
+            "parentSlug": {"type": "keyword"},
+            "mimeType": {"type": "keyword"},
+            "fileName": {"type": "keyword"},
+            "assetUrl": {"type": "keyword"},
+            "linkedFiles": {
+                "properties": {
+                    "slug": {"type": "keyword"},
+                    "title": {"type": "text"},
+                    "fileName": {"type": "keyword"},
+                }
+            },
             "content_semantic": {
                 "type": "semantic_text",
                 "inference_id": ".elser-2-elastic",

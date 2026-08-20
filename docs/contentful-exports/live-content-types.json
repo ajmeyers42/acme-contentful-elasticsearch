@@ -1,0 +1,2535 @@
+{
+  "contentTypeCount": 22,
+  "contentTypes": [
+    {
+      "id": "accordionItem",
+      "name": "Accordion Item",
+      "displayField": "internalName",
+      "description": "Use to create a single Accordion Item including FAQs, links to assets, and other content organized in a collapsible accordion. If an image is required, use \"Accordion Item with Image\" content type. ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "closedText",
+          "name": "Closed Accordion Text",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 140
+              }
+            }
+          ]
+        },
+        {
+          "id": "openedText",
+          "name": "Opened Accordion Text",
+          "type": "RichText",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline",
+                "superscript",
+                "subscript",
+                "strikethrough"
+              ],
+              "message": "Only bold, italic, underline, superscript, subscript, and strikethrough marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "heading-2",
+                "heading-3",
+                "heading-4",
+                "heading-5",
+                "heading-6",
+                "unordered-list",
+                "ordered-list",
+                "blockquote",
+                "table",
+                "hyperlink",
+                "embedded-entry-block"
+              ],
+              "message": "Only heading 2, heading 3, heading 4, heading 5, heading 6, unordered list, ordered list, quote, table, link to Url, and block entry nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-block": [
+                  {
+                    "linkContentType": [
+                      "imageWrapper",
+                      "fileWrapper",
+                      "videoWrapper"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accordionSet",
+      "name": "Accordion Set",
+      "displayField": "internalName",
+      "description": "Use to organize a set of Accordion Items for display in a list of collapsible sections.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "header",
+          "name": "Accordion Header",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 50
+              }
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "name": "Accordion Items",
+          "type": "Array",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "accordionItem"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "min": 1,
+                "max": 20
+              },
+              "message": "Do not list more than 20 items in a single accordion. Create a new accordion set if needed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "articlePage",
+      "name": "Article Page",
+      "displayField": "internalName",
+      "description": "Use to create Blog & News Pages",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "bannerImage",
+          "name": "Banner Image",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "summary",
+          "name": "Summary",
+          "type": "RichText",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 500
+              },
+              "message": "Keep it short (not more than 500 characters) as this text will be displayed on the Blog/News Banner or Blog/News Panel if they have references to this page."
+            },
+            {
+              "enabledMarks": [],
+              "message": "Marks are not allowed"
+            },
+            {
+              "enabledNodeTypes": [],
+              "message": "Nodes are not allowed"
+            },
+            {
+              "nodes": {}
+            }
+          ]
+        },
+        {
+          "id": "publishDate",
+          "name": "Publish Date",
+          "type": "Date",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "author",
+          "name": "Author",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "tags",
+          "name": "Tags",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Symbol",
+            "validations": [
+              {
+                "in": [
+                  "Careers",
+                  "Community",
+                  "Culture",
+                  "News",
+                  "People",
+                  "Product",
+                  "Risk Management"
+                ]
+              }
+            ]
+          },
+          "validations": []
+        },
+        {
+          "id": "type",
+          "name": "Type",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "News",
+                "Blog"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "RichText",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline",
+                "superscript",
+                "subscript",
+                "strikethrough"
+              ],
+              "message": "Only bold, italic, underline, superscript, subscript, and strikethrough marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "heading-2",
+                "heading-3",
+                "heading-4",
+                "heading-5",
+                "heading-6",
+                "ordered-list",
+                "unordered-list",
+                "blockquote",
+                "embedded-entry-block",
+                "embedded-entry-inline",
+                "table",
+                "hyperlink"
+              ],
+              "message": "Only heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, quote, block entry, inline entry, table, and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-block": [
+                  {
+                    "linkContentType": [
+                      "imageWrapper",
+                      "fileWrapper",
+                      "featureBlock",
+                      "videoWrapper"
+                    ]
+                  }
+                ],
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "imageWrapper",
+                      "buttonLink"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "disclaimer",
+          "name": "Disclaimer",
+          "type": "RichText",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 1500
+              }
+            },
+            {
+              "enabledMarks": [],
+              "message": "Marks are not allowed"
+            },
+            {
+              "enabledNodeTypes": [],
+              "message": "Nodes are not allowed"
+            },
+            {
+              "nodes": {}
+            }
+          ]
+        },
+        {
+          "id": "relatedArticles",
+          "name": "Related Articles",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "blogNewsPanel"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assetList",
+      "name": "File List",
+      "displayField": "internalName",
+      "description": "Use to display a list of PDFs or other file types.  ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "name": "List Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "List Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "files",
+          "name": "Files",
+          "type": "Array",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "fileWrapper"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "min": 1,
+                "max": 45
+              },
+              "message": "Do not list more than 45 files in a single list. Create a new list if needed. "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blogNewsPanel",
+      "name": "Blog & News Slider",
+      "displayField": "internalName",
+      "description": "Used to display a series of blog articles. ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "blogs",
+          "name": "Blogs",
+          "type": "Array",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "articlePage"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "callToActionButton",
+          "name": "Call to Action Button",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "buttonLink"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cardsInView",
+          "name": "Cards in View",
+          "type": "Integer",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Tan",
+                "White"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buttonLink",
+      "name": "Button Link",
+      "displayField": "internalName",
+      "description": "Use to create a call to action styled as a rounded button.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 40
+              }
+            }
+          ]
+        },
+        {
+          "id": "target",
+          "name": "Target",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "page",
+                "url",
+                "fileWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hiddenDescription",
+          "name": "Hidden Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 50
+              }
+            }
+          ]
+        },
+        {
+          "id": "type",
+          "name": "Type",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Primary",
+                "Secondary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardPanel",
+      "name": "Card Panel",
+      "displayField": "internalName",
+      "description": "Use to display a set Cards on a page. ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "cardsType",
+          "name": "Cards Type",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Info Cards",
+                "Image Cards",
+                "Mixed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mixedCards",
+          "name": "Mixed Cards",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "infoCard",
+                  "imageCard",
+                  "textBlock"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "infoCards",
+          "name": "Info Cards",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "infoCard"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "imageCards",
+          "name": "Image Cards",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "imageCard"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "cardsInRow",
+          "name": "Cards in a row",
+          "type": "Integer",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "button",
+          "name": "Call to Action Button",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "buttonLink"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alignment",
+          "name": "Text & Cards Alignment",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "left",
+                "center"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Tan",
+                "Light Blue",
+                "White",
+                "Gray"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hasCards",
+          "name": "Do the cards match the selected type?",
+          "type": "Boolean",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": true,
+          "items": null,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "id": "featureBlock",
+      "name": "Feature Block",
+      "displayField": "internalName",
+      "description": "Use to highlight information and drive traffic to other parts of the site with text and an image or multimedia.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "textBlock",
+          "name": "Text Block",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "textBlock"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper",
+                "videoWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mediaAlignment",
+          "name": "Media Alignment",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "left",
+                "right"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mediaRatio",
+          "name": "Media to Block Ratio",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "1:3",
+                "1:2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Dark Blue",
+                "Tokio Blue",
+                "Light Blue",
+                "Tan",
+                "Gray",
+                "White"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fileWrapper",
+      "name": "File Wrapper",
+      "displayField": "internalName",
+      "description": "Use to provide additional information about a specific file (PDF, Excel, Word.) ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "name": "File",
+          "type": "Link",
+          "linkType": "Asset",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "richtext",
+                "presentation",
+                "spreadsheet",
+                "pdfdocument"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "name": "Display Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 140
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genericLandingPage",
+      "name": "Generic Landing Page",
+      "displayField": "internalName",
+      "description": "Use for pages that are not product details, articles, or any other specified page type. ",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "heroBanner",
+          "name": "Hero Banner",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "heroBanner"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "productDetailsIntroAndContact"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pageComponents",
+          "name": "Page Components",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "accordionSet",
+                  "blogNewsPanel",
+                  "cardPanel",
+                  "featureBlock",
+                  "assetList",
+                  "textBlock",
+                  "videoWrapper"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 30
+              }
+            }
+          ]
+        },
+        {
+          "id": "scrollToComponentIndex",
+          "name": "Scroll To Component Index",
+          "type": "Integer",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "range": {
+                "min": 0,
+                "max": 30
+              },
+              "message": "Value must be between 0 and 30"
+            }
+          ]
+        },
+        {
+          "id": "disclaimer",
+          "name": "Disclaimer",
+          "type": "RichText",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 1500
+              }
+            },
+            {
+              "enabledMarks": [],
+              "message": "Marks are not allowed"
+            },
+            {
+              "enabledNodeTypes": [],
+              "message": "Nodes are not allowed"
+            },
+            {
+              "nodes": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heroBanner",
+      "name": "Banner",
+      "displayField": "internalName",
+      "description": "Used at the top of pages to orient users to the focus of the page.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "subHeadline",
+          "name": "Subheadline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper",
+                "videoWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mediaPosition",
+          "name": "Media Position",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Right",
+                "Background"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buttons",
+          "name": "Call to Action Buttons",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "buttonLink"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Dark Blue",
+                "Tokio Blue",
+                "Dark Gray",
+                "Gray",
+                "Tan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "height",
+          "name": "Height",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Tall",
+                "Short"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imageCard",
+      "name": "Image Card",
+      "displayField": "internalName",
+      "description": "Use to highlight individual products or key information with an image and text.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "Brief Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "target",
+          "name": "Target",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "page",
+                "url",
+                "fileWrapper",
+                "videoWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "White",
+                "Gray"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imageWrapper",
+      "name": "Image Wrapper",
+      "displayField": "internalName",
+      "description": "Use to provide additional information about a specific image.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "Link",
+          "linkType": "Asset",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "image"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "altText",
+          "name": "Alt Text",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "caption",
+          "name": "Caption",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "id": "infoCard",
+      "name": "Info Card",
+      "displayField": "InternalName",
+      "description": "Use to present additional information related to a page. Entire card is a link to a target. ",
+      "fields": [
+        {
+          "id": "InternalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "icon",
+          "name": "Icon",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "linear/star",
+                "linear/download-square",
+                "linear/calendar",
+                "linear/dollar-circle",
+                "linear/messages",
+                "linear/info",
+                "linear/star-tracking",
+                "linear/user-square",
+                "linear/call-calling",
+                "linear/sms-tracking",
+                "linear/check-circle",
+                "social/youtube",
+                "bold/check-circle"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "header",
+          "name": "Card Header",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "text",
+          "name": "Card text",
+          "type": "RichText",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "enabledMarks": [],
+              "message": "Marks are not allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "hyperlink"
+              ],
+              "message": "Only link to Url nodes are allowed"
+            },
+            {
+              "nodes": {}
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "name": "Action",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "buttonLink"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "Dark Blue",
+                "White",
+                "Gray",
+                "Tan",
+                "Light Blue"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "name": "Migration",
+      "displayField": "contentTypeId",
+      "description": "Meta data to store the state of content model through migrations",
+      "fields": [
+        {
+          "id": "state",
+          "name": "Migration State",
+          "type": "Object",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "contentTypeId",
+          "name": "Content Type ID",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "name": "Page Shell",
+      "displayField": "internalName",
+      "description": "Use to create all page types.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "slug",
+          "name": "Slug",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "navigationName",
+          "name": "Navigation Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "seo",
+          "name": "SEO",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "seoMetadata"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "breadcrumbParent",
+          "name": "Breadcrumb Parent",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "page"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pageContent",
+          "name": "Page Content",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "articlePage",
+                "productDetailPage",
+                "genericLandingPage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "productDetailPage",
+      "name": "Product Details Page",
+      "displayField": "internalName",
+      "description": "Use to provide details about an individual product",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "heroBanner",
+          "name": "Hero Banner",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "heroBanner"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "productDetailsIntroAndContact"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "onlineQuoteAvailable",
+          "name": "Online Quote Available",
+          "type": "Boolean",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "bestSellingProduct",
+          "name": "Best Selling Product",
+          "type": "Boolean",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "pageComponents",
+          "name": "Page Components",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "heroBanner",
+                  "cardPanel",
+                  "assetList",
+                  "accordionSet",
+                  "featureBlock",
+                  "videoWrapper"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": []
+        }
+      ]
+    },
+    {
+      "id": "productDetailsIntroAndContact",
+      "name": "Page Intro",
+      "displayField": "internalName",
+      "description": "Use to provide the on-page title (H1) and intro text of the page.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "pageTitle",
+          "name": "Page Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "pageIntro",
+          "name": "Page Intro",
+          "type": "RichText",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "message": "Only bold, italic, and underline marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "heading-2",
+                "heading-3",
+                "heading-4",
+                "heading-5",
+                "heading-6",
+                "ordered-list",
+                "unordered-list",
+                "embedded-entry-block",
+                "table",
+                "hyperlink"
+              ],
+              "message": "Only heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, block entry, table, and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-block": [
+                  {
+                    "linkContentType": [
+                      "fileWrapper"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "White",
+                "Light Blue"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seoMetadata",
+      "name": "SEO Metadata",
+      "displayField": "internalName",
+      "description": "Use to create SEO information for individual pages or assets.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "name": "SEO Title",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            },
+            {
+              "size": {
+                "max": 100
+              }
+            }
+          ]
+        },
+        {
+          "id": "description",
+          "name": "SEO Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "min": 100,
+                "max": 200
+              }
+            }
+          ]
+        },
+        {
+          "id": "keywords",
+          "name": "Keywords",
+          "type": "Text",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "size": {
+                "max": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "canonicalUrl",
+          "name": "Canonical URL",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^(ftp|http|https):\\/\\/(\\w+:{0,1}\\w*@)?(\\S+)(:[0-9]+)?(\\/|\\/([\\w#!:.?+=&%@!\\-/]))?$"
+              }
+            }
+          ]
+        },
+        {
+          "id": "featuredImage",
+          "name": "Featured Image",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "noindex",
+          "name": "Hide page from search engines (noindex)?",
+          "type": "Boolean",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "nofollow",
+          "name": "Exclude links from search rankings (nofollow)?",
+          "type": "Boolean",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "id": "textBlock",
+      "name": "Text Block",
+      "displayField": "internalName",
+      "description": "Use this content type for the blocks of text that appear on different panels",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "bodyText",
+          "name": "Body Text",
+          "type": "RichText",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline",
+                "superscript",
+                "subscript",
+                "strikethrough"
+              ],
+              "message": "Only bold, italic, underline, superscript, subscript, and strikethrough marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "heading-2",
+                "heading-3",
+                "heading-4",
+                "heading-5",
+                "heading-6",
+                "ordered-list",
+                "unordered-list",
+                "blockquote",
+                "table",
+                "hyperlink"
+              ],
+              "message": "Only heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, quote, table, and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {}
+            }
+          ]
+        },
+        {
+          "id": "buttons",
+          "name": "Buttons",
+          "type": "Array",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "buttonLink"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          },
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url",
+      "name": "URL",
+      "displayField": "internalName",
+      "description": "Use to create a link to an external web page.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "displayText",
+          "name": "Display Text",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "id": "videoWrapper",
+      "name": "Video Wrapper",
+      "displayField": "internalName",
+      "description": "Use to feature a single video with an optional headline and description.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal Name",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "unique": true
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "name": "Video Headline",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "Video Description",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": []
+        },
+        {
+          "id": "poster",
+          "name": "Poster",
+          "type": "Link",
+          "linkType": "Entry",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkContentType": [
+                "imageWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "source",
+          "name": "Source",
+          "type": "Symbol",
+          "linkType": null,
+          "required": true,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "in": [
+                "External",
+                "Contentful"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "externalVideoUrl",
+          "name": "External Video URL",
+          "type": "Symbol",
+          "linkType": null,
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^(ftp|http|https):\\/\\/(\\w+:{0,1}\\w*@)?(\\S+)(:[0-9]+)?(\\/|\\/([\\w#!:.?+=&%@!\\-/]))?$"
+              }
+            }
+          ]
+        },
+        {
+          "id": "contentfulVideoReference",
+          "name": "Contentful Video Reference",
+          "type": "Link",
+          "linkType": "Asset",
+          "required": false,
+          "localized": false,
+          "disabled": false,
+          "omitted": false,
+          "items": null,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "video"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
